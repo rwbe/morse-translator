@@ -1,14 +1,11 @@
 'use client';
 
-import { PropsWithChildren } from 'react';
-import { ThemeProvider, ThemeProviderProps } from 'next-themes';
+import { ThemeProvider } from 'next-themes';
 
-const themeProps: ThemeProviderProps = {
-  enableSystem: true,
-  attribute: 'class',
-  defaultTheme: 'system',
-};
-
-export const Providers = ({ children }: PropsWithChildren) => {
-  return <ThemeProvider {...themeProps}>{children}</ThemeProvider>;
-};
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      {children}
+    </ThemeProvider>
+  );
+}
