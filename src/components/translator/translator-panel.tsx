@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/card';
-import { Copy } from 'lucide-react';
+import { Copy, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TranslatorCardProps } from '@/types';
 
@@ -29,16 +29,29 @@ export const TranslatorPanel = (props: TranslatorCardProps) => {
       />
 
       <div className="flex items-center justify-between pt-2">
-        <Button
-          size="icon"
-          variant="ghost"
-          disabled={!props.text}
-          onClick={props.actions.handleCopy}
-          className="hover:bg-primary/10 hover:text-primary transition-colors"
-          title="Copy"
-        >
-          <Copy className="h-5 w-5" />
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            size="icon"
+            variant="ghost"
+            disabled={!props.text}
+            onClick={props.actions.handleSpeak}
+            className="hover:bg-primary/10 hover:text-primary transition-colors"
+            title={props.panelType === 'input' ? 'Speak text' : 'Play morse'}
+          >
+            <Volume2 className="h-5 w-5" />
+          </Button>
+
+          <Button
+            size="icon"
+            variant="ghost"
+            disabled={!props.text}
+            onClick={props.actions.handleCopy}
+            className="hover:bg-primary/10 hover:text-primary transition-colors"
+            title="Copy"
+          >
+            <Copy className="h-5 w-5" />
+          </Button>
+        </div>
 
         <span className="text-sm font-medium text-muted-foreground">
           {props.text.length} <span className="text-xs">chars</span>

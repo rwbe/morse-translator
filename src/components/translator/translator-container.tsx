@@ -1,7 +1,7 @@
 'use client';
 
-import { useTranslator } from '@/hooks/use-translator';
 import { TranslatorPanel } from './translator-panel';
+import { useTranslator } from '@/hooks/use-translator';
 
 export const TranslatorContainer = () => {
   const { actions, states } = useTranslator();
@@ -16,9 +16,11 @@ export const TranslatorContainer = () => {
             disabled={false}
             text={states.inputText}
             placeholder="Type or paste text here..."
+            panelType="input"
             actions={{
               handleChange: actions.handleChange,
               handleCopy: () => actions.handleCopy('input'),
+              handleSpeak: () => actions.handleSpeak('input'),
             }}
           />
         </div>
@@ -30,9 +32,11 @@ export const TranslatorContainer = () => {
             disabled={true}
             text={states.outputText}
             placeholder="Morse code output..."
+            panelType="output"
             actions={{
               handleChange: actions.handleChange,
               handleCopy: () => actions.handleCopy('output'),
+              handleSpeak: () => actions.handleSpeak('output'),
             }}
           />
         </div>
