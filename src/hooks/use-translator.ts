@@ -5,8 +5,10 @@ import { speakText } from '@/lib/speech';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { toast } from './use-toast';
 
-const DEBOUNCE_DELAY = 300;
+type ModeType = 'input' | 'output';
 type TranslationMode = 'textToMorse' | 'morseToText';
+
+const TRANSLATION_DEBOUNCE_DELAY = 300;
 
 export const useTranslator = () => {
   const [inputText, setInputText] = useState('');
@@ -28,7 +30,7 @@ export const useTranslator = () => {
       }
     };
 
-    const timeoutId = setTimeout(translate, DEBOUNCE_DELAY);
+    const timeoutId = setTimeout(translate, TRANSLATION_DEBOUNCE_DELAY);
     return () => clearTimeout(timeoutId);
   }, [inputText, mode]);
 
@@ -36,22 +38,28 @@ export const useTranslator = () => {
     setInputText(e.target.value);
   };
 
-  const handleCopy = async (type: 'input' | 'output') => {
-    const text = type === 'input' ? inputText : outputText;
+  const handleCopy = async (type: ModeType) => {
+    const isInput = type === 'input';
+    const text = isInput ? inputText : outputText;
     await navigator.clipboard.writeText(text);
-    toast({
-      variant: 'success',
-      title: type === 'input' ? 'Text copied!' : 'Morse code copied!',
-    });
+
+    const toastTitle = isInput ? 'Text copied successfully!' : 'Morse code copied successfully!';
+    toast({ variant: 'success', title: toastTitle });
   };
 
-  const handleSpeak = (type: 'input' | 'output') => {
+  const handleSpeak = (type: ModeType) => {
     if (type === 'input') {
-      if (mode === 'textToMorse') speakText(inputText);
-      else playMorseCode(inputText);
+      if (mode === 'textToMorse') {
+        speakText(inputText);
+      } else {
+        playMorseCode(inputText);
+      }
     } else {
-      if (mode === 'textToMorse') playMorseCode(outputText);
-      else speakText(outputText);
+      if (mode === 'textToMorse') {
+        playMorseCode(outputText);
+      } else {
+        speakText(outputText);
+      }
     }
   };
 
