@@ -5,7 +5,6 @@ import { useToast } from '@/hooks/use-toast';
 
 export function Toaster() {
   const { toasts } = useToast();
-
   return (
     <T.ToastProvider>
       {toasts.map(function ({ id, title, description, action, ...props }) {

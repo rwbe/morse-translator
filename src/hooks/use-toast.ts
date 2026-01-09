@@ -1,7 +1,7 @@
 'use client';
 
-import { ToastActionElement, ToastProps } from '@/components/ui/toast';
 import { ReactNode, useEffect, useState } from 'react';
+import { ToastActionElement, ToastProps } from '@/components/ui/toast';
 
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1000000;
@@ -12,7 +12,6 @@ type ToasterToast = ToastProps & {
   description?: ReactNode;
   action?: ToastActionElement;
 };
-
 type ActionType = {
   ADD_TOAST: 'ADD_TOAST';
   UPDATE_TOAST: 'UPDATE_TOAST';
@@ -21,7 +20,6 @@ type ActionType = {
 };
 
 let count = 0;
-
 function genId() {
   count = (count + 1) % Number.MAX_SAFE_INTEGER;
   return count.toString();
@@ -59,11 +57,8 @@ export const reducer = (state: State, action: Action): State => {
       };
     case 'DISMISS_TOAST': {
       const { toastId } = action;
-      if (toastId) {
-        addToRemoveQueue(toastId);
-      } else {
-        state.toasts.forEach(toast => addToRemoveQueue(toast.id));
-      }
+      if (toastId) addToRemoveQueue(toastId);
+      else state.toasts.forEach(toast => addToRemoveQueue(toast.id));
       return {
         ...state,
         toasts: state.toasts.map(t =>
@@ -122,4 +117,4 @@ function useToast() {
   };
 }
 
-export { toast, useToast };
+export { useToast, toast };

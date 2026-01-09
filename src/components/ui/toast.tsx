@@ -1,9 +1,9 @@
 'use client';
 
 import { cn } from '@/lib/utils';
+import { X } from 'lucide-react';
 import * as ToastPrimitives from '@radix-ui/react-toast';
 import { cva, VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
 import { ComponentPropsWithoutRef, ElementRef, forwardRef, ReactElement } from 'react';
 
 const ToastProvider = ToastPrimitives.Provider;
@@ -97,12 +97,12 @@ type ToastProps = ComponentPropsWithoutRef<typeof Toast>;
 type ToastActionElement = ReactElement<typeof ToastPrimitives.Action>;
 
 export {
-  Toast,
-  ToastClose,
-  ToastDescription,
-  ToastProvider,
-  ToastTitle,
-  ToastViewport,
-  type ToastActionElement,
   type ToastProps,
+  type ToastActionElement,
+  ToastProvider,
+  ToastViewport,
+  Toast,
+  ToastTitle,
+  ToastDescription,
+  ToastClose,
 };

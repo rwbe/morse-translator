@@ -1,12 +1,20 @@
 'use client';
 
-import { cn } from '@/lib/utils';
-import { Card } from '@/components/ui/card';
-import { Copy, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import { TranslatorCardProps } from '@/types';
+import { Copy, Volume2 } from 'lucide-react';
 
 export const TranslatorPanel = (props: TranslatorCardProps) => {
+  const getPlayTitle = (): string => {
+    if (props.panelType === 'input') {
+      return props.mode === 'textToMorse' ? 'Speak text' : 'Play morse';
+    } else {
+      return props.mode === 'textToMorse' ? 'Play morse' : 'Speak text';
+    }
+  };
+
   return (
     <Card
       className={cn(
@@ -36,11 +44,10 @@ export const TranslatorPanel = (props: TranslatorCardProps) => {
             disabled={!props.text}
             onClick={props.actions.handleSpeak}
             className="hover:bg-primary/10 hover:text-primary transition-colors"
-            title={props.panelType === 'input' ? 'Speak text' : 'Play morse'}
+            title={getPlayTitle()}
           >
             <Volume2 className="h-5 w-5" />
           </Button>
-
           <Button
             size="icon"
             variant="ghost"
@@ -52,7 +59,6 @@ export const TranslatorPanel = (props: TranslatorCardProps) => {
             <Copy className="h-5 w-5" />
           </Button>
         </div>
-
         <span className="text-sm font-medium text-muted-foreground">
           {props.text.length} <span className="text-xs">chars</span>
         </span>
