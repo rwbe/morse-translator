@@ -1,11 +1,23 @@
 'use client';
 
-import { ThemeProvider } from 'next-themes';
+import { Toaster } from './ui/toaster';
+import { PropsWithChildren } from 'react';
+import { ThemeProvider, ThemeProviderProps } from 'next-themes';
+import { LanguageProvider } from '@/context/language-context';
 
-export function Providers({ children }: { children: React.ReactNode }) {
+const themeProps: ThemeProviderProps = {
+  enableSystem: true,
+  attribute: 'class',
+  defaultTheme: 'system',
+};
+
+export const Providers = ({ children }: PropsWithChildren) => {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      {children}
+    <ThemeProvider {...themeProps}>
+      <LanguageProvider>
+        {children}
+        <Toaster />
+      </LanguageProvider>
     </ThemeProvider>
   );
-}
+};
