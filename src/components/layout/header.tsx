@@ -1,8 +1,9 @@
 'use client';
 
-import { useLanguage } from '@/context/language-context';
 import { LanguageSelector } from '@/components/language-selector';
+import { MorseReferenceModal } from '@/components/morse-reference/morse-reference-modal';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useLanguage } from '@/context/language-context';
 
 export const Header = () => {
   const { t } = useLanguage();
@@ -15,6 +16,7 @@ export const Header = () => {
         </div>
         <div className="flex items-center gap-2">
           <LanguageSelector />
+          <MorseReferenceModal />
           <ThemeToggle />
         </div>
       </div>
