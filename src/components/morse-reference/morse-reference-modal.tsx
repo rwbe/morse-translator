@@ -16,12 +16,14 @@ type MorseEntry = {
   category: Exclude<Category, 'all'>;
 };
 
+// figure out which category a character belongs to
 const categorizeChar = (char: string): Exclude<Category, 'all'> => {
   if (/[A-Z]/.test(char)) return 'letters';
   if (/[0-9]/.test(char)) return 'numbers';
   return 'punctuation';
 };
 
+// build the morse entries list from the morse map
 const morseEntries: MorseEntry[] = Object.entries(MORSE_CODE)
   .filter(([char]) => char !== ' ')
   .map(([char, morse]) => ({
@@ -31,13 +33,13 @@ const morseEntries: MorseEntry[] = Object.entries(MORSE_CODE)
   }));
 
 export const MorseReferenceModal = () => {
-  const { t } = useLanguage();
+  const { t } = useLanguage() as { t: (key: string) => string };
   const { playMorse, isPlaying, currentChar } = useAudioPlayer();
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<Category>('all');
 
-  // Filtrar entradas
+  // filter entries based on category and search
   const filteredEntries = useMemo(() => {
     return morseEntries.filter(entry => {
       const matchesCategory = activeCategory === 'all' || entry.category === activeCategory;
@@ -49,12 +51,15 @@ export const MorseReferenceModal = () => {
     });
   }, [activeCategory, searchQuery]);
 
-  // Handlers
+  // play morse for a specific character
   const handlePlayMorse = useCallback(
-    (char: string, morse: string) => playMorse(morse, char),
+    (char: string, morse: string) => {
+      playMorse(morse, char);
+    },
     [playMorse]
   );
 
+  // allow keyboard interaction (enter / space)
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, char: string, morse: string) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -65,18 +70,21 @@ export const MorseReferenceModal = () => {
     [handlePlayMorse]
   );
 
-  // Fechar com Escape
+  // close modal when pressing escape
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
     };
+
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
       return () => document.removeEventListener('keydown', handleEscape);
     }
   }, [isOpen]);
 
-  // Categorias para filtro
+  // categories used by the filter buttons
   const categories = [
     {
       key: 'all' as Category,
@@ -102,7 +110,7 @@ export const MorseReferenceModal = () => {
 
   return (
     <>
-      {/* Trigger Button */}
+      {/* trigger button */}
       <Button
         variant="ghost"
         size="icon"
@@ -113,14 +121,14 @@ export const MorseReferenceModal = () => {
         <BookOpen className="h-5 w-5" />
       </Button>
 
-      {/* Modal Container */}
+      {/* modal container */}
       <div
         className={cn(
           'fixed inset-0 z-50 transition-all duration-300',
           isOpen ? 'visible' : 'invisible pointer-events-none'
         )}
       >
-        {/* Backdrop */}
+        {/* backdrop */}
         <div
           className={cn(
             'absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity duration-300',
@@ -130,7 +138,7 @@ export const MorseReferenceModal = () => {
           onClick={() => setIsOpen(false)}
         />
 
-        {/* Mobile Modal */}
+        {/* mobile modal */}
         <div
           className={cn(
             'md:hidden absolute inset-4 m-auto max-w-md max-h-[80vh]',
@@ -156,7 +164,7 @@ export const MorseReferenceModal = () => {
           />
         </div>
 
-        {/* Desktop Panel */}
+        {/* desktop panel */}
         <div
           className={cn(
             'hidden md:block absolute right-4 top-32 bottom-4 w-80 lg:w-96',
@@ -189,7 +197,7 @@ export const MorseReferenceModal = () => {
   );
 };
 
-// Props type
+// modal props
 type ModalContentProps = {
   isOpen: boolean;
   onClose: () => void;
@@ -222,7 +230,7 @@ const ModalContent = ({
   t,
 }: ModalContentProps) => (
   <div className="flex flex-col h-full">
-    {/* Header */}
+    {/* header */}
     <div className="flex items-center justify-between p-4 border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent">
       <div className="flex items-center gap-2">
         <div className="p-1.5 rounded-lg bg-primary/10">
@@ -240,7 +248,7 @@ const ModalContent = ({
       </Button>
     </div>
 
-    {/* Search */}
+    {/* search */}
     <div className="p-3 border-b border-border/30">
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -262,7 +270,7 @@ const ModalContent = ({
       </div>
     </div>
 
-    {/* Category Filters */}
+    {/* category filters */}
     <div className="flex gap-1 p-2 border-b border-border/30 overflow-x-auto">
       {categories.map(cat => (
         <Button
@@ -281,11 +289,12 @@ const ModalContent = ({
       ))}
     </div>
 
-    {/* Grid */}
+    {/* grid */}
     <div className="flex-1 overflow-y-auto p-3">
       <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
         {filteredEntries.map(entry => {
           const isActive = isPlaying && currentChar === entry.char;
+
           return (
             <button
               key={entry.char}
@@ -319,7 +328,7 @@ const ModalContent = ({
         })}
       </div>
 
-      {/* Empty State */}
+      {/* empty state */}
       {filteredEntries.length === 0 && (
         <div className="text-center py-8 text-muted-foreground">
           <Search className="h-8 w-8 mx-auto mb-2 opacity-50" />
@@ -328,7 +337,7 @@ const ModalContent = ({
       )}
     </div>
 
-    {/* Footer */}
+    {/* footer */}
     <div className="p-3 border-t border-border/30 bg-gradient-to-r from-transparent to-primary/5">
       <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span>
