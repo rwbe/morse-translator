@@ -132,7 +132,7 @@ export const MorseReferenceModal = () => {
         <div
           className={cn(
             'absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity duration-300',
-            'md:bg-transparent md:backdrop-blur-none md:pointer-events-none',
+            'md:bg-transparent md:backdrop-blur-none',
             isOpen ? 'opacity-100' : 'opacity-0'
           )}
           onClick={() => setIsOpen(false)}
