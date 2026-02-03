@@ -1,7 +1,7 @@
 {
   "name": "morse-translator",
   "version": "1.0.0",
-  "description": "Convert text to morse code instantly",
+  "description": "Translate text to Morse code and Morse code back to text",
   "private": true,
   "scripts": {
     "dev": "next dev",
